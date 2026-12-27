@@ -1,60 +1,464 @@
+:root {
+  --bg-navy: #091428;
+  --card-bg: rgba(9, 20, 40, 0.56);
+  --card-border: rgba(245, 197, 66, 0.35);
+  --gold-main: #f5c542;
+  --gold-soft: #fde68a;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+}
+
 * {
   box-sizing: border-box;
-  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
 body,
-#root {
+#root,
+.app-shell {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   margin: 0;
   padding: 0;
   overflow: hidden;
+  background: var(--bg-navy);
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
 }
 
-body {
-  background: #f0f0f0;
+.canvas-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
 }
-header {
-  position: absolute;
+
+/* Top bar */
+.top-bar {
+  position: fixed;
   top: 0;
-  left: 50%;
-  width: 20%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  z-index: 20;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  pointer-events: none;
 }
-footer {
-  position: absolute;
-  bottom: 40px;
-  color: white;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: Arial, sans-serif;
+
+.top-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(11, 23, 45, 0.72);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  color: var(--gold-soft);
   font-size: 12px;
-  text-align: center;
-  width: 100%;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  user-select: none;
 }
 
-button {
-  margin: 20px 0;
-  padding: 20px 40px;
-  border-radius: 50px;
-  border: none;
-  font-size: calc(1em + 0.690625vw);
-  font-weight: bold;
+.top-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(11, 23, 45, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 1.2s ease;
+  user-select: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-button:hover {
-  padding: 20px 50px;
-  color: white;
-  background-color: black;
+.pill-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-main);
 }
 
-@media only screen and (max-width: 600px) {
-  header {
-    width: 50%;
+.pill-btn--active {
+  border-color: var(--gold-main);
+  color: var(--gold-soft);
+  background: rgba(245, 197, 66, 0.16);
+}
+
+/* Desktop: 3D scene center stage, card left, 2 photos right */
+.invitation-layout {
+  position: fixed;
+  inset: 72px 28px 24px 28px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  pointer-events: none;
+}
+
+.invitation-card {
+  pointer-events: auto;
+  width: min(375px, 34vw);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px 22px;
+  border-radius: 22px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.card-kicker {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-main);
+}
+
+.graduate-name {
+  margin: 0;
+  font-family: 'DancingScriptCustom', Georgia, serif;
+  font-size: clamp(34px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff7dc;
+  text-shadow: 0 2px 14px rgba(245, 197, 66, 0.35);
+}
+
+.gold-divider {
+  width: 84px;
+  height: 2px;
+  margin: 12px auto 14px;
+  background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+}
+
+.card-message {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.detail-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-main);
+  font-weight: 700;
+}
+
+.detail-value {
+  font-size: 13.5px;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+/* Polaroid photo gallery */
+.photo-gallery {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid-card {
+  width: 196px;
+  padding: 9px 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 250, 240, 0.95);
+  color: #1e293b;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.polaroid-card--left {
+  transform: rotate(-3deg);
+}
+
+.polaroid-card--right {
+  transform: rotate(3deg);
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 20px 44px rgba(245, 197, 66, 0.28);
+}
+
+.polaroid-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.polaroid-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 20, 40, 0.82);
+  border: 1px solid var(--gold-main);
+  color: var(--gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.polaroid-caption {
+  margin: 7px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #334155;
+  font-weight: 600;
+}
+
+/* Lightbox modal */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(5, 11, 24, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: min(460px, 92vw);
+  max-height: 88dvh;
+  background: #0f1c36;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lightbox-content img {
+  width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.lightbox-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 2px;
+}
+
+.lightbox-meta .polaroid-tag {
+  position: static;
+  flex-shrink: 0;
+}
+
+.lightbox-meta p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(9, 20, 40, 0.82);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@media (max-height: 780px) and (min-width: 768px) {
+  .polaroid-card {
+    width: 168px;
+  }
+}
+
+/* Mobile single-screen layout: fit full content without scrolling */
+@media (max-width: 767px) {
+  .top-bar {
+    padding: 10px 12px;
+  }
+
+  .top-badge {
+    padding: 5px 10px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .pill-btn {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+
+  .invitation-layout--mobile {
+    position: fixed;
+    inset: 48px 10px 10px 10px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    overflow-y: auto;
+    pointer-events: none;
+  }
+
+  .invitation-layout--mobile .invitation-card {
+    pointer-events: auto;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 420px;
+    max-height: none;
+    overflow: visible;
+    padding: 12px 13px;
+    border-radius: 16px;
+    background: rgba(9, 20, 40, 0.56);
+    backdrop-filter: blur(8px);
+  }
+
+  .invitation-layout--mobile .card-kicker {
+    margin-bottom: 2px;
+    font-size: 10px;
+  }
+
+  .invitation-layout--mobile .graduate-name {
+    font-size: 27px;
+    line-height: 1.1;
+  }
+
+  .invitation-layout--mobile .gold-divider {
+    width: 64px;
+    margin: 7px auto 8px;
+  }
+
+  .invitation-layout--mobile .card-message {
+    font-size: 12px;
+    line-height: 1.38;
+    margin-bottom: 9px;
+  }
+
+  .invitation-layout--mobile .details-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+
+  .invitation-layout--mobile .detail-row:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .invitation-layout--mobile .detail-label {
+    font-size: 9.5px;
+  }
+
+  .invitation-layout--mobile .detail-value {
+    font-size: 11.5px;
+    line-height: 1.28;
+  }
+
+  .invitation-layout--mobile .photo-gallery {
+    pointer-events: auto;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 175px));
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .invitation-layout--mobile .polaroid-card {
+    width: 100%;
+    padding: 5px 5px 7px;
+    border-radius: 11px;
+    transform: none;
+  }
+
+  .invitation-layout--mobile .polaroid-frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  .invitation-layout--mobile .polaroid-tag {
+    top: 5px;
+    left: 5px;
+    padding: 2px 7px;
+    font-size: 9.5px;
+  }
+
+  .invitation-layout--mobile .polaroid-caption {
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.25;
   }
 }

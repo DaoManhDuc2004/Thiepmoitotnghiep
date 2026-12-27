@@ -378,52 +378,52 @@ body,
     max-width: 420px;
     max-height: none;
     overflow: visible;
-    padding: 12px 13px;
+    padding: 13px 14px;
     border-radius: 16px;
-    background: rgba(9, 20, 40, 0.56);
+    background: rgba(9, 20, 40, 0.58);
     backdrop-filter: blur(8px);
   }
 
   .invitation-layout--mobile .card-kicker {
-    margin-bottom: 2px;
-    font-size: 10px;
+    margin-bottom: 3px;
+    font-size: 12px;
   }
 
   .invitation-layout--mobile .graduate-name {
-    font-size: 27px;
+    font-size: 34px;
     line-height: 1.1;
   }
 
   .invitation-layout--mobile .gold-divider {
-    width: 64px;
-    margin: 7px auto 8px;
+    width: 72px;
+    margin: 7px auto 9px;
   }
 
   .invitation-layout--mobile .card-message {
-    font-size: 12px;
-    line-height: 1.38;
-    margin-bottom: 9px;
+    font-size: 14px;
+    line-height: 1.42;
+    margin-bottom: 10px;
   }
 
   .invitation-layout--mobile .details-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px 8px;
-    padding: 8px 10px;
+    gap: 7px 10px;
+    padding: 9px 10px;
     border-radius: 12px;
   }
 
-  .invitation-layout--mobile .detail-row:last-child {
+  .invitation-layout--mobile .detail-row:nth-child(3) {
     grid-column: 1 / -1;
   }
 
   .invitation-layout--mobile .detail-label {
-    font-size: 9.5px;
+    font-size: 11px;
   }
 
   .invitation-layout--mobile .detail-value {
-    font-size: 11.5px;
-    line-height: 1.28;
+    font-size: 13px;
+    line-height: 1.32;
   }
 
   .invitation-layout--mobile .photo-gallery {
@@ -446,19 +446,19 @@ body,
   }
 
   .invitation-layout--mobile .polaroid-frame {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 6 / 5;
   }
 
   .invitation-layout--mobile .polaroid-tag {
     top: 5px;
     left: 5px;
-    padding: 2px 7px;
-    font-size: 9.5px;
+    padding: 3px 8px;
+    font-size: 11px;
   }
 
   .invitation-layout--mobile .polaroid-caption {
     margin-top: 5px;
-    font-size: 10px;
-    line-height: 1.25;
+    font-size: 11.5px;
+    line-height: 1.28;
   }
 }

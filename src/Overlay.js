@@ -43,10 +43,12 @@ export default function Overlay({ isMobile, isPlaying, onToggleMusic }) {
               <span className="detail-label">{INVITATION_CONFIG.locationLabel}</span>
               <span className="detail-value">{INVITATION_CONFIG.locationValue}</span>
             </div>
-            <div className="detail-row">
-              <span className="detail-label">{INVITATION_CONFIG.dressCodeLabel}</span>
-              <span className="detail-value">{INVITATION_CONFIG.dressCodeValue}</span>
-            </div>
+            {INVITATION_CONFIG.dressCodeValue && (
+              <div className="detail-row">
+                <span className="detail-label">{INVITATION_CONFIG.dressCodeLabel}</span>
+                <span className="detail-value">{INVITATION_CONFIG.dressCodeValue}</span>
+              </div>
+            )}
           </div>
         </section>
 

@@ -25,26 +25,26 @@ function Texts({ isMobile }) {
       <Billboard>
         <Text
           font="/DancingScript-VariableFont_wght.ttf"
-          maxWidth={isMobile ? 14 : 13.5}
+          maxWidth={isMobile ? 16 : 13.5}
           textAlign="center"
-          position={[0, 17.0, 2.2]}
-          fontSize={isMobile ? 1.45 : 1.32}
+          position={[0, isMobile ? 17.6 : 17.0, isMobile ? 2.6 : 2.2]}
+          fontSize={isMobile ? 1.75 : 1.32}
           lineHeight={1.08}
           color="#fff7db"
-          outlineWidth={0.05}
+          outlineWidth={0.055}
           outlineColor="#091428"
         >
           {INVITATION_CONFIG.globeMessage}
         </Text>
         <Text
           font="/DancingScript-VariableFont_wght.ttf"
-          maxWidth={isMobile ? 13.5 : 12.5}
+          maxWidth={isMobile ? 15.5 : 12.5}
           textAlign="center"
-          position={[0, 13.4, 2.2]}
+          position={[0, isMobile ? 13.5 : 13.4, isMobile ? 2.6 : 2.2]}
           fillOpacity={0.98}
-          fontSize={isMobile ? 0.72 : 0.62}
+          fontSize={isMobile ? 0.85 : 0.62}
           color="#fde68a"
-          outlineWidth={0.03}
+          outlineWidth={0.035}
           outlineColor="#091428"
         >
           {INVITATION_CONFIG.globeSubMessage}

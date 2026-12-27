@@ -68,7 +68,7 @@ export default function App() {
             <SceneSetup isMobile={isMobile} />
             <SnowGlobeModel
               isMobile={isMobile}
-              position={isMobile ? [0, 0.1, 0] : [0, -0.85, 0]}
+              position={isMobile ? [0, 0.25, 0] : [0, -0.85, 0]}
               scale={isMobile ? 0.072 : 0.095}
             />
             {!isMobile && <PostProcessingEffects />}

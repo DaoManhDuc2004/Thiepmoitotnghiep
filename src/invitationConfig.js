@@ -5,7 +5,7 @@ export const INVITATION_CONFIG = {
   message:
     'Trân trọng kính mời mọi người đến chung vui trong khoảnh khắc tốt nghiệp',
   dateLabel: 'Thời gian',
-  dateValue: 'Chủ Nhật (3/1/2026)',
+  dateValue: '8h30 - 9h30 | Chủ Nhật (3/1/2026)',
   locationLabel: 'Địa điểm',
   locationValue: 'THPT NGÔ QUYỀN',
   photos: [
